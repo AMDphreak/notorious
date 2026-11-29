@@ -130,11 +130,13 @@ jobs:
         with:
           name: notorious-${{ matrix.triplet }}
           path: github.com/AMDphreak/notorious/out/${{ matrix.triplet }}/**
+          retention-days: 1
       - uses: actions/upload-artifact@v7
         if: runner.os == 'Windows'
         with:
           name: installer-${{ matrix.triplet }}
           path: github.com/AMDphreak/notorious/out/installers/*
+          retention-days: 1
 
   release:
     needs: build
